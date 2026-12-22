@@ -1,0 +1,14 @@
+spring:
+  application.name: site-pulse
+  # Without other settings an in-memory database is used. docker-compose switches to PostgreSQL.
+  datasource:
+    url: jdbc:h2:mem:sitepulse;DB_CLOSE_DELAY=-1
+  jpa:
+    hibernate.ddl-auto: update
+    open-in-view: false
+  threads.virtual.enabled: true
+
+pulse:
+  tick-ms: 2000        # how often we look for monitors that are due
+  timeout-seconds: 10  # a slower site counts as down
+  keep-days: 30        # older checks are deleted
